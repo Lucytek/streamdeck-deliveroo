@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Logo Deliveroo Tracker" width="160">
+</p>
+
 # Deliveroo Tracker per Stream Deck
 
 Plugin per Elgato Stream Deck che mostra su un tasto lo stato dell'ordine Deliveroo
@@ -58,6 +62,9 @@ dev.local.deliveroo-tracker.sdPlugin/
   bin/plugin.js      tutta la logica (WebSocket, DevTools, lettura stato, rendering)
   pi/pi.html         pannello impostazioni del tasto
   imgs/              icone
+assets/
+  logo.svg           logo del progetto (vettoriale)
+  logo.png           logo del progetto (512×512)
 ```
 
 Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione del browser),

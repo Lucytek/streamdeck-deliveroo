@@ -8,8 +8,8 @@ logs/
 *.log.old
 
 # Logo scaricato dal sito / scelto dall'utente (marchio di terzi)
-logo-cache.png
-logo.png
+/logo-cache.png
+/logo.png
 
 # Node.js
 node_modules/
