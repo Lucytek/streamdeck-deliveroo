@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Logo Deliveroo Tracker" width="160">
+  <img src="assets/logo.png?v=2" alt="Logo Deliveroo Tracker" width="160">
 </p>
 
 # Deliveroo Tracker per Stream Deck
