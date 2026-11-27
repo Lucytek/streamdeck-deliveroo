@@ -1,0 +1,6 @@
+{
+  "name": "deliveroo-tracker",
+  "private": true,
+  "type": "commonjs",
+  "main": "plugin.js"
+}

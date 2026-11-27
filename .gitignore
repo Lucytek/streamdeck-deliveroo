@@ -1,0 +1,22 @@
+# Profili del browser dedicato: contengono cookie e sessione Deliveroo. MAI caricarli.
+browser-profile/
+browser-profile-*/
+
+# Log locali (contengono ID degli ordini)
+logs/
+*.log
+*.log.old
+
+# Logo scaricato dal sito / scelto dall'utente (marchio di terzi)
+logo-cache.png
+logo.png
+
+# Node.js
+node_modules/
+
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
