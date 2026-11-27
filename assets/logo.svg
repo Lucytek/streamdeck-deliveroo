@@ -1,34 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#312e81"/>
-      <stop offset="1" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#f97316"/>
+      <stop offset="0" stop-color="#22a04b"/>
+      <stop offset="1" stop-color="#146c32"/>
     </linearGradient>
   </defs>
 
   <!-- tasto Stream Deck -->
   <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
 
   <!-- anello di avanzamento della consegna -->
-  <circle cx="256" cy="256" r="168" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="28"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ring)" stroke-width="28" stroke-linecap="round"
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="28"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"
           stroke-dasharray="791.7 1055.6" transform="rotate(-90 256 256)"/>
   <!-- punto dove si trova il rider -->
   <circle cx="88" cy="256" r="26" fill="#ffffff"/>
-  <circle cx="88" cy="256" r="12" fill="#f97316"/>
+  <circle cx="88" cy="256" r="12" fill="#146c32"/>
 
   <!-- borsa termica da consegna -->
   <path d="M206 200 v-18 q0-14 14-14 h72 q14 0 14 14 v18" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
   <rect x="146" y="196" width="220" height="138" rx="22" fill="#ffffff"/>
-  <path d="M146 218 a22 22 0 0 1 22-22 h176 a22 22 0 0 1 22 22 v16 h-220 z" fill="#fde68a"/>
-  <!-- cerniera del coperchio -->
-  <rect x="236" y="226" width="40" height="14" rx="7" fill="#f97316"/>
+  <!-- linea del coperchio e cerniera -->
+  <rect x="146" y="234" width="220" height="6" fill="#1a8a40" fill-opacity="0.35"/>
+  <rect x="236" y="226" width="40" height="14" rx="7" fill="#1a8a40"/>
   <!-- freccia "in arrivo" -->
-  <path d="M216 286 h70 m-24 -24 l24 24 l-24 24" fill="none" stroke="#312e81" stroke-width="16"
+  <path d="M216 290 h70 m-24 -24 l24 24 l-24 24" fill="none" stroke="#146c32" stroke-width="16"
         stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
