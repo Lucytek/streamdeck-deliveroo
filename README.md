@@ -66,4 +66,4 @@ Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione de
 ## Disclaimer
 
 Progetto personale e non ufficiale, non affiliato a Deliveroo né a Elgato.
-Usalo nel rispetto dei termini di servizio di Deliveroo.
+Sviluppato da Lucytek.
