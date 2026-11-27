@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Lucytek/streamdeck-deliveroo/main/assets/logo.png?v=2" alt="Logo Deliveroo Tracker" width="160">
+  <img src="assets/logo-512.png" alt="Logo Deliveroo Tracker" width="160">
 </p>
 
 # Deliveroo Tracker per Stream Deck
@@ -64,7 +64,7 @@ dev.local.deliveroo-tracker.sdPlugin/
   imgs/              icone
 assets/
   logo.svg           logo del progetto (vettoriale)
-  logo.png           logo del progetto (512×512)
+  logo-512.png       logo del progetto (512×512)
 ```
 
 Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione del browser),
