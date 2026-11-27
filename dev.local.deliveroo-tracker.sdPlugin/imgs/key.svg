@@ -1,7 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
-  <rect width="144" height="144" fill="#134e4a"/>
-  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44 62h56l-6 44H50z"/>
-    <path d="M58 62c0-12 6-20 14-20s14 8 14 20"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="16 16 480 480">
+  <!-- Logo del progetto a tutto tasto (stesso disegno di assets/logo.svg, senza angoli arrotondati) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22a04b"/>
+      <stop offset="1" stop-color="#146c32"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="28"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"
+          stroke-dasharray="791.7 1055.6" transform="rotate(-90 256 256)"/>
+  <circle cx="88" cy="256" r="26" fill="#ffffff"/>
+  <circle cx="88" cy="256" r="12" fill="#146c32"/>
+  <path d="M206 200 v-18 q0-14 14-14 h72 q14 0 14 14 v18" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <rect x="146" y="196" width="220" height="138" rx="22" fill="#ffffff"/>
+  <rect x="146" y="234" width="220" height="6" fill="#1a8a40" fill-opacity="0.35"/>
+  <rect x="236" y="226" width="40" height="14" rx="7" fill="#1a8a40"/>
+  <path d="M216 290 h70 m-24 -24 l24 24 l-24 24" fill="none" stroke="#146c32" stroke-width="16"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

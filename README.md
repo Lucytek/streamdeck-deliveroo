@@ -51,8 +51,8 @@ Opzioni nelle impostazioni del tasto:
 - *Apri la finestra Deliveroo già all'avvio di Stream Deck*
 - *Modalità demo*
 
-Facoltativo: metti un file `logo.png` nella cartella principale del progetto per usarlo come
-immagine del tasto quando non c'è nessun ordine.
+Quando non c'è nessun ordine il tasto mostra il logo del progetto. Facoltativo: metti un file
+`logo.png` nella cartella principale del progetto per usare un'immagine tua al suo posto.
 
 ## Struttura
 
@@ -68,7 +68,7 @@ assets/
 ```
 
 Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione del browser),
-`logs/` e `logo-cache.png`.
+`logs/` e l'eventuale `logo.png` personale.
 
 ## Disclaimer
 

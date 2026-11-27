@@ -12,7 +12,6 @@ const { EventEmitter } = require('events');
 
 const ACTION_UUID = 'dev.local.deliveroo-tracker.order';
 const DEBUG_PORT = 9333;
-const HOME_URL = 'https://deliveroo.it/it/';
 const ORDERS_URL = 'https://deliveroo.it/it/orders';
 const POLL_MS = 15000;          // lettura dello stato
 const LIST_CHECK_MS = 60000;    // controllo di nuovi ordini nella lista ordini
@@ -25,8 +24,8 @@ try { PLUGIN_DIR = fs.realpathSync(PLUGIN_DIR); } catch { /* keep as is */ }
 const PROJECT_DIR = path.resolve(PLUGIN_DIR, '..');
 const PROFILE_DIR = path.join(PROJECT_DIR, 'browser-profile');
 const LOG_FILE = path.join(PROJECT_DIR, 'logs', 'tracker.log');
-const LOGO_USER = path.join(PROJECT_DIR, 'logo.png');        // immagine scelta dall'utente (facoltativa)
-const LOGO_CACHE = path.join(PROJECT_DIR, 'logo-cache.png'); // icona ufficiale scaricata dal sito
+const LOGO_USER = path.join(PROJECT_DIR, 'logo.png');           // immagine scelta dall'utente (facoltativa)
+const LOGO_DEFAULT = path.join(PLUGIN_DIR, 'imgs', 'key.svg');  // logo del progetto incluso nel plugin
 
 // ---------------------------------------------------------------- logging
 function log(...parts) {
@@ -370,29 +369,15 @@ async function minimizeWhenReady() {
 }
 
 // --------------------------------------------------------------------- logo
-// Idle image: logo.png chosen by the user, otherwise the site's own icon (downloaded once).
+// Idle image: logo.png chosen by the user, otherwise the project logo bundled with the plugin.
 function readLogo() {
-  for (const file of [LOGO_USER, LOGO_CACHE]) {
-    try {
-      const buf = fs.readFileSync(file);
-      if (buf.length > 100) return 'data:image/png;base64,' + buf.toString('base64');
-    } catch { /* try next */ }
-  }
-  return null;
-}
-
-async function downloadLogo() {
-  const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36', accept: 'text/html,image/png,*/*' };
-  const html = await (await fetch(HOME_URL, { headers })).text();
-  const tag = (html.match(/<link[^>]+rel=["']apple-touch-icon[^"']*["'][^>]*>/i) || [])[0] || '';
-  const href = (tag.match(/href=["']([^"']+)["']/i) || [])[1];
-  if (!href) throw new Error('icona non trovata nella pagina');
-  const res = await fetch(new URL(href, HOME_URL), { headers });
-  if (!res.ok) throw new Error('download icona: ' + res.status);
-  const buf = Buffer.from(await res.arrayBuffer());
-  if (buf.length < 100 || buf.readUInt32BE(0) !== 0x89504e47) throw new Error('il file scaricato non è un PNG');
-  fs.writeFileSync(LOGO_CACHE, buf);
-  log('logo scaricato', String(href), buf.length);
+  try {
+    const buf = fs.readFileSync(LOGO_USER);
+    if (buf.length > 100) return 'data:image/png;base64,' + buf.toString('base64');
+  } catch { /* no user logo */ }
+  try {
+    return svgDataUri(fs.readFileSync(LOGO_DEFAULT, 'utf8'));
+  } catch { return null; }
 }
 
 // ------------------------------------------------------------ status parsing
@@ -687,9 +672,6 @@ function main(argv) {
     send({ event: registerEvent, uuid: pluginUUID });
     log('plugin connesso a Stream Deck');
     setInterval(() => poll(false), POLL_MS);
-    if (!readLogo()) {
-      downloadLogo().then(() => { lastImage = ''; poll(true); }, e => log('logo non scaricato', String(e && e.message ? e.message : e)));
-    }
   });
   sd.on('message', raw => {
     let msg;
@@ -727,5 +709,5 @@ if (process.argv.includes('-port')) main(process.argv);
 
 module.exports = {
   MiniWS, parseOrder, findEta, keySvg, wrap, layout, cdpEvaluate, cdpSession, renderAnimation, fetchGif,
-  httpJson, isOrderPage, isDeliveroo, downloadLogo, launchBrowser, orderId, ACTIVE_JS, readLogo, EXTRACT_JS, DEBUG_PORT, LOGO_CACHE,
+  httpJson, isOrderPage, isDeliveroo, launchBrowser, orderId, ACTIVE_JS, readLogo, EXTRACT_JS, DEBUG_PORT, LOGO_DEFAULT,
 };
