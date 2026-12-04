@@ -51,8 +51,13 @@ Opzioni nelle impostazioni del tasto:
 - *Apri la finestra Deliveroo già all'avvio di Stream Deck*
 - *Modalità demo*
 
-Quando non c'è nessun ordine il tasto mostra il logo del progetto. Facoltativo: metti un file
+Quando non c'è nessun ordine il tasto mostra il logo Deliveroo. Facoltativo: metti un file
 `logo.png` nella cartella principale del progetto per usare un'immagine tua al suo posto.
+
+> **Il tasto mostra sempre la stessa immagine?** Non scegliere un'immagine personalizzata per il
+> tasto nell'app Stream Deck: finché è impostata, Stream Deck mostra quella e ignora lo stato
+> inviato dal plugin. Per toglierla seleziona il tasto e ripristina l'immagine predefinita.
+> Per cambiare il logo usa `logo.png` come descritto sopra.
 
 ## Struttura
 
@@ -63,8 +68,8 @@ dev.local.deliveroo-tracker.sdPlugin/
   pi/pi.html         pannello impostazioni del tasto
   imgs/              icone
 assets/
-  logo.svg           logo del progetto (vettoriale)
-  logo-512.png       logo del progetto (512×512)
+  logo.svg           logo Deliveroo (immagine incorporata in SVG)
+  logo-512.png       logo Deliveroo (512×512)
 ```
 
 Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione del browser),
@@ -72,5 +77,7 @@ Creati in locale e non inclusi nel repository: `browser-profile-*/` (sessione de
 
 ## Disclaimer
 
-Progetto personale e non ufficiale, non affiliato a Deliveroo né a Elgato.
+Progetto personale e non ufficiale, non affiliato a Deliveroo né a Elgato, né approvato o
+sponsorizzato da loro. Il nome e il logo Deliveroo sono marchi di Roofoods Ltd. e appartengono ai
+rispettivi proprietari: qui sono usati solo per indicare il servizio con cui il plugin funziona.
 Sviluppato da Lucytek.

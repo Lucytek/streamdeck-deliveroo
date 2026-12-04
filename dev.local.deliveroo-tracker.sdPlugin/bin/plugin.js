@@ -636,6 +636,7 @@ function main(argv) {
         if (!r || !r.frames || !r.frames.length) throw new Error('nessun fotogramma');
         if (demoOn() || !contexts.size) return;
         lastImage = '';
+        log('animazione sul tasto', view.status, view.eta, `${r.frames.length} fotogrammi`, `${contexts.size} tasti`);
         playAnim(key, r.frames, r.delays);
       } catch (e) {
         log('animazione non disponibile', String(e && e.message ? e.message : e));
@@ -677,6 +678,9 @@ function main(argv) {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
     if (msg.action && msg.action !== ACTION_UUID) return;
+    if (['willAppear', 'willDisappear', 'keyDown'].includes(msg.event)) {
+      log('evento', msg.event, msg.device || '', msg.payload && msg.payload.settings ? msg.payload.settings : {});
+    }
     switch (msg.event) {
       case 'willAppear':
         contexts.set(msg.context, (msg.payload && msg.payload.settings) || {});
