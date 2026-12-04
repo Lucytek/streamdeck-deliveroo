@@ -11,6 +11,10 @@ logs/
 /logo-cache.png
 /logo.png
 
+# Copia locale dei loghi precedenti e cartella temporanea per il caricamento
+/backup-logo-originale/
+/upload-github/
+
 # Node.js
 node_modules/
 
